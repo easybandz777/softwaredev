@@ -41,6 +41,15 @@ function IconBadge({ icon: Icon }: { icon: LucideIcon }) {
     );
 }
 
+function OpenBadge() {
+    return (
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300 whitespace-nowrap">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            Open now
+        </span>
+    );
+}
+
 function ListCard({ icon, title, items }: { icon: LucideIcon; title: string; items: string[] }) {
     return (
         <div className={`${card} p-7`}>
@@ -82,36 +91,45 @@ function Figures({ items }: { items: { value: string; label: string }[] }) {
 }
 
 const mycypherTerms = [
-    { term: "Stake", detail: "10% ownership in the MYCYPHER business for $150,000, as set out in the investment documents." },
+    { term: "Status", detail: "Open now to accredited investors." },
+    {
+        term: "Stake",
+        detail: "10% ownership in the MYCYPHER business for $150,000, issued by QUANT LAB USA INC (directly or through a MYCYPHER subsidiary) as set out in the investment documents.",
+    },
     { term: "Availability", detail: "A limited number of 10% stakes in this early round." },
     { term: "Who can invest", detail: "Accredited investors only. Accredited status is verified before any investment." },
     {
         term: "Governance",
         detail: "The founder keeps control of security decisions, release signing keys and how user data is handled, so users can keep trusting MYCYPHER.",
     },
-    { term: "Documents", detail: "Every term is subject to definitive investment documents and the company's operating agreement." },
+    { term: "Documents", detail: "Every term is subject to definitive investment documents." },
 ];
 
 const freedomTerms = [
+    { term: "Status", detail: "Open now to accredited investors." },
+    {
+        term: "Issuer",
+        detail: "QUANT LAB USA INC (directly or through a Freedom Algo subsidiary), as set out in the investment documents.",
+    },
     {
         term: "Amount",
         detail: "$64,000 in three tranches: $32,000 at closing, $12,000 after the holdout test passes, and $20,000 after the forward test and one prop-firm evaluation pass.",
     },
     {
         term: "Instrument",
-        detail: "A share of funded-account payouts, or a convertible note or SAFE in the company. Final terms, and the issuing entity, are set with securities counsel.",
+        detail: "A share of funded-account payouts, or a convertible note or SAFE in QUANT LAB USA INC, as agreed in the investment documents.",
     },
     {
         term: "Use of funds",
         detail: "Market data, infrastructure, AI engineering, prop-firm evaluation fees, legal set-up and contingency only. No salary or management fee, and no investor money is used as trading capital.",
     },
-    { term: "If a gate fails", detail: "Spending stops, and unspent funds are returned pro rata (proposed; final terms set with counsel)." },
+    { term: "If a gate fails", detail: "Spending stops, and unspent funds are returned pro rata, as set out in the investment documents." },
     { term: "Reporting", detail: "A monthly spend report with receipts, and the independent judge's full report within 30 days of each gate." },
     {
         term: "Control",
         detail: "The founder keeps sole control of the trading accounts, as prop-firm rules require. Investors receive no signals and no account access.",
     },
-    { term: "Who can invest", detail: "Accredited investors only, under an exemption chosen by counsel." },
+    { term: "Who can invest", detail: "Accredited investors only. Accredited status is verified before any investment." },
 ];
 
 export default function InvestmentOpportunitiesPage() {
@@ -132,9 +150,9 @@ export default function InvestmentOpportunitiesPage() {
                         Invest early in what QUANT LAB USA is building.
                     </h1>
                     <p className="text-gray-400 text-lg md:text-xl leading-relaxed max-w-3xl">
-                        Two opportunities are open to accredited investors: a stake in MYCYPHER, our
-                        post-quantum encrypted messenger and team workspace, and a gated raise to test
-                        Freedom Algo, our automated futures research system.
+                        Two opportunities from QUANT LAB USA INC are open now to accredited investors: a
+                        stake in MYCYPHER, our post-quantum encrypted messenger and team workspace, and a
+                        gated raise to test Freedom Algo, our automated futures research system.
                     </p>
                 </div>
             </section>
@@ -145,6 +163,7 @@ export default function InvestmentOpportunitiesPage() {
                         <div className="flex items-center gap-3 mb-4">
                             <Image src="/images/mycypher/mycypher-mark.webp" alt="" width={40} height={40} className="rounded-lg" />
                             <span className="text-white text-lg font-bold tracking-[0.08em]">MYCYPHER</span>
+                            <span className="ml-auto"><OpenBadge /></span>
                         </div>
                         <p className="text-2xl font-bold text-sky-400">10% for $150,000</p>
                         <p className="text-gray-400 mt-2 leading-relaxed">
@@ -157,6 +176,7 @@ export default function InvestmentOpportunitiesPage() {
                                 <LineChart className="w-5 h-5 text-sky-400" />
                             </div>
                             <span className="text-white text-lg font-bold tracking-[0.08em]">FREEDOM ALGO</span>
+                            <span className="ml-auto"><OpenBadge /></span>
                         </div>
                         <p className="text-2xl font-bold text-sky-400">$64,000 in 3 gated tranches</p>
                         <p className="text-gray-400 mt-2 leading-relaxed">
@@ -172,6 +192,7 @@ export default function InvestmentOpportunitiesPage() {
                     <div className="flex items-center gap-4 mb-5">
                         <Image src="/images/mycypher/mycypher-mark.webp" alt="MYCYPHER logo" width={56} height={56} className="rounded-xl" />
                         <span className="text-white text-2xl font-bold tracking-[0.08em]">MYCYPHER</span>
+                        <OpenBadge />
                     </div>
                     <h2 className="text-3xl md:text-4xl font-bold text-white mb-5 leading-tight">
                         Own part of the private workspace built for the quantum era.
@@ -252,6 +273,7 @@ export default function InvestmentOpportunitiesPage() {
                             <LineChart className="w-7 h-7 text-sky-400" />
                         </div>
                         <span className="text-white text-2xl font-bold tracking-[0.08em]">FREEDOM ALGO</span>
+                        <OpenBadge />
                     </div>
                     <h2 className="text-3xl md:text-4xl font-bold text-white mb-5 leading-tight">
                         Fund a decisive, pre-registered test of an automated futures system.
@@ -286,7 +308,7 @@ export default function InvestmentOpportunitiesPage() {
                             title="How the money is protected"
                             items={[
                                 "Money waits for evidence: tranches are released only on passes at gates fixed before any data is bought.",
-                                "A failed gate stops spending, and unspent funds are returned pro rata (proposed).",
+                                "A failed gate stops spending, and unspent funds are returned pro rata.",
                                 "No investor money trades: if the system passes, trading capital comes from prop firms, where the most an account can lose is its fees.",
                             ]}
                         />
@@ -299,7 +321,7 @@ export default function InvestmentOpportunitiesPage() {
                         corrections for luck make a false pass unlikely. Size any commitment for the most
                         likely outcome: the program stops at a gate.
                     </p>
-                    <p className={label}>Freedom Algo draft terms</p>
+                    <p className={label}>Freedom Algo terms</p>
                     <Terms rows={freedomTerms} />
                 </div>
             </section>
@@ -339,9 +361,9 @@ export default function InvestmentOpportunitiesPage() {
                                 <span className="font-semibold text-gray-200">Important.</span> This page is for
                                 information only and is not an offer to sell, or a solicitation of an offer to
                                 buy, any security to anyone who is not an accredited investor. Any offer will be
-                                made only through definitive documents, and terms marked draft or proposed may
-                                change. Investing in early-stage ventures is highly risky, and you could lose
-                                your entire investment.
+                                made only through definitive documents issued by QUANT LAB USA INC. Investing in
+                                early-stage ventures is highly risky, and you could lose your entire
+                                investment.
                             </p>
                             <p>
                                 MYCYPHER has no revenue yet, competes with large free apps and depends on one
