@@ -204,6 +204,7 @@ const NAV_SECTIONS: NavSection[] = [
     },
     { label: "Work", href: "/work" },
     { label: "About", href: "/about" },
+    { label: "Investment Opportunities", href: "/investment-opportunities" },
     { label: "Contact", href: "/contact" },
 ];
 
@@ -392,6 +393,13 @@ export function Navbar() {
                         className={`hover:text-white transition-colors min-h-[44px] flex items-center px-1 ${focusRing}`}
                     >
                         About
+                    </Link>
+                    <Link
+                        href="/investment-opportunities"
+                        className={`hover:text-white transition-colors min-h-[44px] flex items-center px-1 whitespace-nowrap ${focusRing}`}
+                    >
+                        <span className="hidden min-[1400px]:inline">Investment Opportunities</span>
+                        <span className="min-[1400px]:hidden">Invest</span>
                     </Link>
                 </nav>
 
