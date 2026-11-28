@@ -116,8 +116,21 @@ const freedomTerms = [
         detail: "$64,000 in three tranches: $32,000 at closing, $12,000 after the holdout test passes, and $20,000 after the forward test and one prop-firm evaluation pass.",
     },
     {
-        term: "Instrument",
-        detail: "A share of funded-account payouts, or a convertible note or SAFE in QUANT LAB USA INC, as agreed in the investment documents.",
+        term: "What investors get",
+        detail: "50% of Freedom Algo's net income, shared pro rata, until each stage of money reaches its payback target: 5x for the $32,000 paid at closing, 3x for the $12,000 paid after the holdout test, 2x for the $20,000 paid after the live test (about 3.7x overall). Then 10% of net income for 3 more years.",
+    },
+    {
+        term: "Net income",
+        detail: "All money Freedom Algo receives (prop-firm payouts, and any licensing or sale of the system) minus direct costs: evaluation fees and resets, market data and machines. No salary or management fee is taken out first.",
+    },
+    { term: "Payments", detail: "Quarterly, with a statement." },
+    {
+        term: "Minimum",
+        detail: "$8,000, one-eighth of the round: $4,000 at closing, $1,500 after the holdout test passes and $2,500 after the live test passes.",
+    },
+    {
+        term: "Extra rights",
+        detail: "If a later investor in this round gets better terms, everyone gets them, and investors get the first chance to fund a scale-up if the system passes.",
     },
     {
         term: "Use of funds",
@@ -180,7 +193,7 @@ export default function InvestmentOpportunitiesPage() {
                         </div>
                         <p className="text-2xl font-bold text-sky-400">$64,000 in 3 gated tranches</p>
                         <p className="text-gray-400 mt-2 leading-relaxed">
-                            A pre-registered test of an automated Nasdaq-100 futures system; money is released only as gates pass.
+                            A pre-registered test of an automated Nasdaq-100 futures system. Investors get 50% of net income until paid back up to 5x, then 10% for 3 years.
                         </p>
                     </a>
                 </div>
@@ -320,6 +333,31 @@ export default function InvestmentOpportunitiesPage() {
                         reduced size and a prop-firm evaluation. Pessimistic fills, the sealed holdout and
                         corrections for luck make a false pass unlikely. Size any commitment for the most
                         likely outcome: the program stops at a gate.
+                    </p>
+                    <p className={label}>What investors get</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-5">
+                        {[
+                            { stage: "Stage A", amount: "$32,000", when: "Paid at closing; carries the one-in-five risk", target: "5x" },
+                            { stage: "Stage B", amount: "$12,000", when: "Paid only after the holdout test passes", target: "3x" },
+                            { stage: "Stage C", amount: "$20,000", when: "Paid only after the live test passes", target: "2x" },
+                        ].map((st) => (
+                            <div key={st.stage} className={`${card} p-6`}>
+                                <p className="text-sm font-semibold text-gray-200">
+                                    {st.stage} · {st.amount}
+                                </p>
+                                <p className="text-sm text-gray-400 mt-1">{st.when}</p>
+                                <p className="text-4xl font-bold text-sky-400 mt-4 leading-none">{st.target}</p>
+                                <p className="text-xs text-gray-500 mt-1">payback target</p>
+                            </div>
+                        ))}
+                    </div>
+                    <p className="text-gray-300 text-base md:text-lg leading-relaxed mb-8">
+                        Investors as a group receive 50% of Freedom Algo&apos;s net income until every stage
+                        reaches its payback target, then 10% for three more years. An $8,000 investor pays
+                        $4,000 at closing and the other $4,000 only as tests pass; if the system works, they
+                        receive one-eighth of the investors&apos; share until they have received $29,500. The
+                        targets are limits, not promises: the most likely outcome is that the program stops
+                        at a gate and unspent money is returned.
                     </p>
                     <p className={label}>Freedom Algo terms</p>
                     <Terms rows={freedomTerms} />
